@@ -2,12 +2,14 @@ name: Publish packages
 
 # The reads and the typed client, for clients in other repositories
 # (tekio.rfcs/rfcs/0116-web-and-api-repositories.md): @petrovsco/tekio-core and
-# @petrovsco/tekio-client on GitHub Packages, at this repository's version.
+# @petrovsco/tekio-client on npm, in public, at this repository's version.
 # Every push bumps the version, so every push that reaches develop or master
 # publishes one; a version already published is left as it is.
 #
-# No setup of its own: the workflow's own token publishes. Installing needs a
-# token with read:packages, even for a public package (GitHub Packages' rule).
+# Publishing takes the secret NPM_TOKEN, a granular npm token that may publish
+# under the petrovsco scope. Installing takes no token, so a cloud session and
+# Vercel install them as they install anything else. (GitHub Packages, used for
+# 2.2.89 only, asks for a token even to install a public package.)
 
 on:
   push:
@@ -16,7 +18,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 concurrency:
   group: publish-packages
@@ -32,8 +34,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@petrovsco'
+          registry-url: https://registry.npmjs.org
 
       - run: npm ci
 
@@ -41,13 +42,13 @@ jobs:
 
       - name: Publish what is new
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for dir in .packages/core .packages/client; do
             id=$(node -p "const p=require('./$dir/package.json'); p.name+'@'+p.version")
             if npm view "$id" version >/dev/null 2>&1; then
               echo "$id is already published"
             else
-              (cd "$dir" && npm publish)
+              (cd "$dir" && npm publish --provenance)
             fi
           done
