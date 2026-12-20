@@ -2,12 +2,16 @@ name: Publish packages
 
 # The reads and the typed client, for clients in other repositories
 # (tekio.rfcs/rfcs/0116-web-and-api-repositories.md): @petrovsco/tekio-core and
-# @petrovsco/tekio-client on GitHub Packages, at this repository's version.
+# @petrovsco/tekio-client on npm, in public, at this repository's version.
 # Every push bumps the version, so every push that reaches develop or master
 # publishes one; a version already published is left as it is.
 #
-# No setup of its own: the workflow's own token publishes. Installing needs a
-# token with read:packages, even for a public package (GitHub Packages' rule).
+# No token: npm trusts this workflow file (trusted publishing, OIDC), set on
+# each package once with `npm trust github <package> --file publish-packages.yml
+# --repo petrovsco/tekio --allow-publish`. Trusted publishing needs npm 11.5 or
+# later, hence Node 24. Installing takes no token either, so a cloud session and
+# Vercel install them as they install anything else. (GitHub Packages, used for
+# 2.2.89 only, asks for a token even to install a public package.)
 
 on:
   push:
@@ -16,7 +20,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 concurrency:
   group: publish-packages
@@ -30,24 +34,21 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@petrovsco'
+          registry-url: https://registry.npmjs.org
 
       - run: npm ci
 
       - run: node scripts/pack-packages.mjs
 
       - name: Publish what is new
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for dir in .packages/core .packages/client; do
             id=$(node -p "const p=require('./$dir/package.json'); p.name+'@'+p.version")
             if npm view "$id" version >/dev/null 2>&1; then
               echo "$id is already published"
             else
-              (cd "$dir" && npm publish)
+              (cd "$dir" && npm publish --provenance)
             fi
           done

@@ -205,10 +205,11 @@ Vite, Vitest and `tsc -b` read it as they read `src/`. Its tests still run from
 
 **Published for clients in other repositories** (`tekio.rfcs/rfcs/0116-web-and-api-repositories.md`):
 `@tekio/core` and `@tekio/client` are bundled by
-[scripts/pack-packages.mjs](scripts/pack-packages.mjs) and published to GitHub Packages as
+[scripts/pack-packages.mjs](scripts/pack-packages.mjs), one module per source file so a client's
+bundler still drops what it does not import, and published to npm, in public, as
 `@petrovsco/tekio-core` and `@petrovsco/tekio-client`, at this repository's version, by
 [.github/workflows/publish-packages.yml](.github/workflows/publish-packages.yml) on every push
-to `develop` or `master`. A client installs them under an npm alias, so its imports read
+to `develop` or `master`, through npm's trusted publishing (no token). A client installs them under an npm alias, so its imports read
 `@tekio/core` as here. The shapes the API answers beside the reads (the opening load, the
 settings, the plans' patches) live in `@tekio/core`'s `shapes.ts`, so a client never needs
 `@tekio/db`.
