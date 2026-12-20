@@ -1,14 +1,9 @@
 // Garmin sync runs (sync_runs, RFC 0110). Written by `request_garmin_sync` and
 // by every sync workflow's last step; a client only reads them and asks for a run.
 import { KnownError } from '@tekio/core'
+import type { SyncRun } from '@tekio/core'
 import type { Db } from './db'
 
-export interface SyncRun {
-  id: number
-  status: 'requested' | 'ok' | 'failed'
-  requestedAt: string
-  finishedAt?: string
-}
 
 type SyncRunRow = { id: number; status: string; requested_at: string; finished_at: string | null }
 

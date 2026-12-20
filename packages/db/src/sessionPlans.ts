@@ -1,4 +1,4 @@
-import type { PlannedSession, PlannedKind, CardioFormat, PlannedStretch } from '@tekio/core'
+import type { PlannedSession, PlannedKind, CardioFormat, PlannedStretch, SessionPlanPatch } from '@tekio/core'
 import { userRows, withOrigin, deleteRow, type Db, type WriteDb } from './db'
 
 // ── Planned sessions (planned_sessions, RFC 0104) ────────────────────────────
@@ -65,8 +65,6 @@ function mapRow(r: SessionPlanRow): PlannedSession {
   }
 }
 
-/** What a plan says, as the columns hold it. */
-export type SessionPlanPatch = Omit<PlannedSession, 'id' | 'plannedBy' | 'loggedAs'>
 
 function toColumns(p: SessionPlanPatch) {
   const target: Target = p.kind === 'mobility'

@@ -4,7 +4,7 @@
 // to the database. Declared as a `z.ZodType` of the
 // rows it carries, so the build fails when the two disagree.
 import { createRoute, z } from '@hono/zod-openapi'
-import type { StartRows, StartSettings } from '@tekio/db'
+import type { StartRows, StartSettings } from '@tekio/core'
 import { READINESS_METHODS } from '@tekio/core'
 import { json, failures } from './schemas'
 import { ADAPTATIONS } from './readShapes'

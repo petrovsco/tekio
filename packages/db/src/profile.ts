@@ -1,18 +1,6 @@
-import { READINESS_METHODS, type ReadinessMethod, type HrMaxSource, type WeekStartDay } from '@tekio/core'
+import { READINESS_METHODS, type ReadinessMethod, type WeekStartDay, type UserProfile, type ProfilePatch } from '@tekio/core'
 import type { Db } from './db'
 
-/** Everything the prefs store reads off the profile row. One select rather than
- *  one per setting — they all live in `user_profiles`, and bootstrap wants them
- *  all at once. */
-export interface UserProfile {
-  weekStartDay: WeekStartDay
-  /** The HRmax the user set and where it came from, plus the birth date the age estimate needs (roadmap 060). */
-  hrMaxStored: number | null
-  hrMaxSource: HrMaxSource | null
-  birthDate: string | null
-  /** The readiness method picked in Profile; null = automatic (RFC 0092). */
-  readinessMethod: ReadinessMethod | null
-}
 
 /** A first sign-in has no profile row yet; this writes one with the defaults
  *  and leaves an existing one as it is. */
@@ -55,15 +43,6 @@ export async function loadProfile(db: Db): Promise<UserProfile> {
   return profile
 }
 
-/** The settings a person changes, any of them at once. An HRmax travels with
- *  where it came from: typing one and accepting the tracker's peak write the
- *  same column, last write wins, and clearing it clears its source too. */
-export interface ProfilePatch {
-  weekStartDay?: WeekStartDay
-  hrMax?: { value: number | null; source: HrMaxSource }
-  birthDate?: string | null
-  readinessMethod?: ReadinessMethod | null
-}
 
 export async function updateProfile(db: Db, patch: ProfilePatch): Promise<void> {
   const row: Record<string, unknown> = {}
