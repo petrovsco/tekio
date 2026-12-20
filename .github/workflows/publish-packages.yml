@@ -6,8 +6,10 @@ name: Publish packages
 # Every push bumps the version, so every push that reaches develop or master
 # publishes one; a version already published is left as it is.
 #
-# Publishing takes the secret NPM_TOKEN, a granular npm token that may publish
-# under the petrovsco scope. Installing takes no token, so a cloud session and
+# No token: npm trusts this workflow file (trusted publishing, OIDC), set on
+# each package once with `npm trust github <package> --file publish-packages.yml
+# --repo petrovsco/tekio --allow-publish`. Trusted publishing needs npm 11.5 or
+# later, hence Node 24. Installing takes no token either, so a cloud session and
 # Vercel install them as they install anything else. (GitHub Packages, used for
 # 2.2.89 only, asks for a token even to install a public package.)
 
@@ -32,7 +34,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
           registry-url: https://registry.npmjs.org
 
@@ -41,8 +43,6 @@ jobs:
       - run: node scripts/pack-packages.mjs
 
       - name: Publish what is new
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for dir in .packages/core .packages/client; do
             id=$(node -p "const p=require('./$dir/package.json'); p.name+'@'+p.version")

@@ -209,7 +209,7 @@ Vite, Vitest and `tsc -b` read it as they read `src/`. Its tests still run from
 bundler still drops what it does not import, and published to npm, in public, as
 `@petrovsco/tekio-core` and `@petrovsco/tekio-client`, at this repository's version, by
 [.github/workflows/publish-packages.yml](.github/workflows/publish-packages.yml) on every push
-to `develop` or `master`, with the secret `NPM_TOKEN`. A client installs them under an npm alias, so its imports read
+to `develop` or `master`, through npm's trusted publishing (no token). A client installs them under an npm alias, so its imports read
 `@tekio/core` as here. The shapes the API answers beside the reads (the opening load, the
 settings, the plans' patches) live in `@tekio/core`'s `shapes.ts`, so a client never needs
 `@tekio/db`.
