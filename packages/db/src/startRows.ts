@@ -2,54 +2,27 @@
 // store's bootstrap, as one call the API answers with one database call. The
 // profile and the menu's sections come after their rows are made sure of, so
 // they load in a second step (`loadStartSettings`), beside the rest.
-import type {
-  Adaptation, WeightEntry, BodyweightEntry, CardioEntry, MobilityEntry, MuscleGroup, ExerciseMuscleLink,
-  SportEntry, DonationEntry, SleepEntry, ExposureBout, ExerciseAlias, ReadinessInput, PlannedExercise, PlannedSession,
-} from '@tekio/core'
+import type { StartRows, StartSettings } from '@tekio/core'
 import type { Db } from './db'
 import { weightsFromRows } from './weights'
 import { bodyweightFromRows } from './bodyweight'
 import { cardioFromRows } from './cardio'
 import { mobilityFromRows, exerciseMuscleMap } from './mobility'
 import { muscleGroupsFromRows, exercisesFromRows, exerciseMuscleLinksFromRows } from './muscles'
-import { sportsFromRows, sportTypesFromRows, type NewSportFlags } from './sport'
+import { sportsFromRows, sportTypesFromRows } from './sport'
 import { donationsFromRows } from './donations'
 import { sleepFromRows } from './sleep'
 import { exposureFromRows } from './exposure'
-import { adaptationTargetsFromRows, type AdaptationTargetMap } from './adaptationTargets'
+import { adaptationTargetsFromRows } from './adaptationTargets'
 import { aliasesFromRows } from './exercises'
 import { readinessFromRows } from './readiness'
 import { plansFromRows } from './plans'
 import { sessionPlansFromRows } from './sessionPlans'
 import { exerciseAdaptationMap } from './readRows'
-import { ensureProfile, findProfile, loadProfile, type UserProfile } from './profile'
-import { seedSections, sectionsMissing, loadSections, type SectionConfig } from './sections'
+import { ensureProfile, findProfile, loadProfile } from './profile'
+import { seedSections, sectionsMissing, loadSections } from './sections'
 
-export interface StartRows {
-  weights: WeightEntry[]
-  bodyweight: BodyweightEntry[]
-  cardio: CardioEntry[]
-  mobility: MobilityEntry[]
-  muscleGroups: MuscleGroup[]
-  exerciseMuscles: ExerciseMuscleLink[]
-  exerciseAdaptations: Record<string, Adaptation>
-  sports: SportEntry[]
-  sportTypes: Array<NewSportFlags & { name: string }>
-  donations: DonationEntry[]
-  sleep: SleepEntry[]
-  sauna: ExposureBout[]
-  cold: ExposureBout[]
-  adaptationTargets: AdaptationTargetMap
-  exerciseAliases: ExerciseAlias[]
-  readinessInputs: ReadinessInput[]
-  plans: PlannedExercise[]
-  sessionPlans: PlannedSession[]
-}
 
-export interface StartSettings {
-  profile: UserProfile
-  sections: SectionConfig[]
-}
 
 /** The profile and the sections. A first sign-in has neither, so they are
  *  written then and read again; every later opening only reads them. It can

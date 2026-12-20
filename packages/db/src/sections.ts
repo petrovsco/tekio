@@ -1,12 +1,8 @@
 // The menu's sections and their order (user_section_config): seeded with the
 // defaults when the app opens and finds one missing, and the changes a person makes in Settings.
+import type { SectionConfig } from '@tekio/core'
 import type { Db } from './db'
 
-export interface SectionConfig {
-  sectionKey: string
-  showInMenu: boolean
-  sortOrder: number
-}
 
 // Three menu sections, one slot of headroom — doctrine R1's cap of four, met
 // for the first time (roadmap 014). Body Weight, Donations and Recovery are

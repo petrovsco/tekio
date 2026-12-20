@@ -1,4 +1,4 @@
-import type { SportEntry, QualityRating, MatchResult } from '@tekio/core'
+import type { SportEntry, QualityRating, MatchResult, NewSportFlags } from '@tekio/core'
 import { userRows, withOrigin, deleteRow, type Db, type WriteDb } from './db'
 
 // One literal on purpose: PostgREST parses the select string at the type level,
@@ -44,10 +44,6 @@ export const sportsFromRows = (rows: any[]): SportEntry[] => rows.map(toSportEnt
 export type SportEntryInput = Omit<SportEntry, 'id'>
 
 /** What a sport typed for the first time needs beyond its name. */
-export interface NewSportFlags {
-  hasCompetitor: boolean
-  hasTeammate: boolean
-}
 
 /** The columns a save and an update both write. The sport itself travels as a
  *  foreign key, so the caller resolves it first. */

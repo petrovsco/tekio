@@ -6,6 +6,7 @@ import { OpenAPIHono } from '@hono/zod-openapi'
 import { PostgrestClient } from '@supabase/postgrest-js'
 import {
   KnownError, homeRead, adaptationsRead, readinessRead, type ReadRows, type ExposureBout, type MobilityEntry,
+  type NewSportFlags, type SessionPlanPatch,
 } from '@tekio/core'
 import * as rows from '@tekio/db'
 import {
@@ -216,7 +217,7 @@ export function createApi(config: ApiConfig) {
   }
   // A sport arrives by name; one typed for the first time is created with the
   // flags sent beside it. An unrated session is stored unrated, as the app does.
-  type SportBody = Omit<rows.SportEntryInput, 'quality'> & { quality?: rows.SportEntryInput['quality']; newSport?: rows.NewSportFlags }
+  type SportBody = Omit<rows.SportEntryInput, 'quality'> & { quality?: rows.SportEntryInput['quality']; newSport?: NewSportFlags }
   const sport = ({ newSport, ...b }: SportBody) => [{ ...b, quality: b.quality ?? 0 } as rows.SportEntryInput, newSport] as const
   capture<SportBody>(sportRoutes, 'sport_sessions', {
     save: (db, b) => rows.saveSportEntry(db, ...sport(b)),
@@ -252,7 +253,7 @@ export function createApi(config: ApiConfig) {
     replace: (db, id, { plannedBy: _, ...plan }) => rows.updatePlan(db, id, plan),
     remove: rows.deletePlan,
   })
-  type SessionPlan = rows.SessionPlanPatch & { plannedBy: 'user' | 'agent' }
+  type SessionPlan = SessionPlanPatch & { plannedBy: 'user' | 'agent' }
   capture<SessionPlan>(planSessionRoutes, 'planned_sessions', {
     save: (db, { plannedBy, ...plan }) => rows.saveSessionPlan(db, plan, plannedBy),
     replace: (db, id, { plannedBy: _, ...plan }) => rows.updateSessionPlan(db, id, plan),

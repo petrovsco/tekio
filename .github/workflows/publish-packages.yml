@@ -1,0 +1,53 @@
+name: Publish packages
+
+# The reads and the typed client, for clients in other repositories
+# (tekio.rfcs/rfcs/0116-web-and-api-repositories.md): @petrovsco/tekio-core and
+# @petrovsco/tekio-client on GitHub Packages, at this repository's version.
+# Every push bumps the version, so every push that reaches develop or master
+# publishes one; a version already published is left as it is.
+#
+# No setup of its own: the workflow's own token publishes. Installing needs a
+# token with read:packages, even for a public package (GitHub Packages' rule).
+
+on:
+  push:
+    branches: [develop, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@petrovsco'
+
+      - run: npm ci
+
+      - run: node scripts/pack-packages.mjs
+
+      - name: Publish what is new
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for dir in .packages/core .packages/client; do
+            id=$(node -p "const p=require('./$dir/package.json'); p.name+'@'+p.version")
+            if npm view "$id" version >/dev/null 2>&1; then
+              echo "$id is already published"
+            else
+              (cd "$dir" && npm publish)
+            fi
+          done
