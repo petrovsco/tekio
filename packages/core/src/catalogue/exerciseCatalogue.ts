@@ -5,7 +5,7 @@
 // Each entry names its movement pattern and inherits that pattern's links
 // (movementPatterns.ts beside this file). An entry that departs from its pattern
 // carries its own complete link set AND a one-line reason; the standing check
-// in src/test/exerciseCatalogue.test.ts fails on links without one.
+// in tekio.web's src/test/exerciseCatalogue.test.ts fails on links without one.
 //
 // Scope: lifts. Stretches, foam rolling and mobility drills keep their own
 // `recovery` model; jumps, throws, sprints and sled work are power drills with

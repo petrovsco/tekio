@@ -74,9 +74,9 @@ file is still gated.
 | [packages/core/src/constants/adaptations.ts](../../../packages/core/src/constants/adaptations.ts) | `weeklyMuscleTarget`, `weeklySessionTarget`, `repRange`, every `rx` field (load / reps / sets / rest / effort / **cue**), `ADAPTATION_PRINCIPLE`, `KEYWORD_ADAPTATION` |
 | [packages/core/src/adaptations.ts](../../../packages/core/src/adaptations.ts) | the cardio classifier's thresholds — `ENDURANCE_FLOOR_MIN`, `TE_STIMULUS_THRESHOLD`, `VO2MAX_Z5_MIN`, `ANAEROBIC_BOUT_MAX_S` |
 | [packages/core/src/utils.ts](../../../packages/core/src/utils.ts) | `LEVEL_WEIGHT` |
-| [src/lib/utils.ts](../../../src/lib/utils.ts) | the 1RM estimators `brzycki1RM` / `oneRM` / `bestOneRM` |
+| `tekio.web/src/lib/utils.ts` | the 1RM estimators `brzycki1RM` / `oneRM` / `bestOneRM` |
 | [packages/core/src/fusedRead.ts](../../../packages/core/src/fusedRead.ts) | the overnight HRV calculator — `HRV_ROLLING_DAYS`, `HRV_BASELINE_DAYS`, `MIN_HRV_BASELINE_NIGHTS`, `HRV_LN_SD_FLOOR` |
-| [src/components/tabs/home/HomeTab.tsx](../../../src/components/tabs/home/HomeTab.tsx) | `STEADY_NOTE`, the instruction a moderate readiness band gives the day |
+| `tekio.web/src/components/tabs/home/HomeTab.tsx` | `STEADY_NOTE`, the instruction a moderate readiness band gives the day |
 | `adaptation_targets` (DB) | seeded defaults and any migration that writes `weekly_muscle_target` / `weekly_session_target` |
 | Local recovery | hours-since-stimulus thresholds, volume-load decay |
 | Deload | which week of the cycle deloads, and by how much |
@@ -86,7 +86,7 @@ digit* above.
 
 **Defaults, not runtime edits.** `adaptation_targets` overrides the
 `adaptations.ts` defaults per row and is editable from inside the app
-([src/lib/db/adaptationTargets.ts](../../../src/lib/db/adaptationTargets.ts)).
+(`tekio.web/src/lib/db/adaptationTargets.ts`).
 The gate fires on the **default** — the constant, the seed row, the migration —
 and never on the user changing their own target in the UI. A gate that fired on
 runtime writes would be unenforceable, which is the precise failure mode this
@@ -107,7 +107,7 @@ links are the same shape at scale.
 
 Chart colours, layout, spacing, icons, copy that neither prescribes nor
 classifies, export fields, DB column names, sort order, `USER_ID`, and
-presentational primitives in `src/components/ui/` that state no number.
+presentational primitives in `tekio.web/src/components/ui/` that state no number.
 
 ### Three exemptions — the number moves, but no new claim is made
 
@@ -127,7 +127,7 @@ presentational primitives in `src/components/ui/` that state no number.
 **Not an exemption: combining estimators.** Averaging, blending or interpolating
 between two published formulas produces a third that nobody published. That is a
 new claim, not a shape change. `estimate1RM`
-([src/lib/utils.ts](../../../src/lib/utils.ts)) is the live instance — an
+(`tekio.web/src/lib/utils.ts`) is the live instance — an
 unweighted mean of Epley and Brzycki, which is Tekiō's own invention.
 
 Name the exemption you are using, in the brief or the commit message, and

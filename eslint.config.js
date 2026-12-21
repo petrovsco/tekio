@@ -9,8 +9,6 @@
 import js from '@eslint/js'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default tseslint.config(
   {
@@ -24,20 +22,9 @@ export default tseslint.config(
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2022,
-      globals: globals.browser,
-    },
-    plugins: {
-      'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
+      globals: globals.node,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
-
-      // Fast Refresh only works when a module exports components and nothing
-      // else. A warning, not an error: several files here deliberately export a
-      // component beside its types.
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-
       // `_` prefix is the agreed "deliberately unused" marker — an unused
       // binding without one is a leftover.
       '@typescript-eslint/no-unused-vars': ['error', {
@@ -53,24 +40,12 @@ export default tseslint.config(
   },
   {
     // Node scripts and config files: Node globals, not browser ones.
-    files: ['scripts/**/*.mjs', '*.config.{js,ts}', 'middleware.ts'],
+    files: ['scripts/**/*.mjs', '*.config.{js,ts}'],
     languageOptions: { globals: globals.node },
   },
   {
-    // Two known exceptions, scoped to the one file each so the rule keeps
-    // protecting new code — quarantined, not forgiven.
-    files: ['src/components/ui/EditModal.tsx'],
-    // Ten forms do `saveRef.current = save` in the render body so the shared
-    // modal footer can call the active form's save. Mutating a ref during
-    // render is the thing this rule exists to stop. Already tracked: candidate
-    // S1 of roadmap 048 replaces exactly this with a `useSave(saveRef,
-    // onClose)` hook, and acting on it is out of scope for 023 by name.
-    rules: { 'react-hooks/refs': 'warn' },
-  },
-  {
     // Tests get the Vitest globals and are allowed to be blunt.
-    files: ['src/test/**/*.{ts,tsx}'],
-    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    files: ['test/**/*.ts'],
     rules: { '@typescript-eslint/no-explicit-any': 'off' },
   },
 )

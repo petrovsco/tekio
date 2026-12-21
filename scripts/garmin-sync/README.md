@@ -42,7 +42,7 @@ on `(user_id, garmin_activity_id)`), so re-running is safe.
 [`activity_types.json`](activity_types.json)** (RFC 0073): Garmin's whole
 catalogue, each type carrying exactly one of `cardio`, `sport` or `skip` (with
 a written reason — strength, walks and hikes among them). The script builds its
-maps from it, and `src/test/garminActivityTypes.test.ts` fails if a type is in
+maps from it, and `test/garminActivityTypes.test.ts` fails if a type is in
 it undecided. A type Garmin adds later is the only thing that can still be
 unknown: the run skips it and raises a **warning** on the Actions page, and
 the fix is to re-pull the catalogue and decide the new type:

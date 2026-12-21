@@ -8,24 +8,21 @@
 
   "workspaces": {
     ".": {
-      // `src/main.tsx` is found on its own. `middleware.ts` is not: Vercel loads
-      // it by file-name convention, so without this line knip calls the auth
-      // gate dead code and `@vercel/edge` an unused dependency.
-      // `api/index.ts` likewise: Vercel serves it as the API (RFC 0094).
-      "entry": ["middleware.ts", "api/**/*.{ts,mts}"],
+      // Vercel serves `api/index.ts` as the API (RFC 0094) by file-name
+      // convention, so knip is told it is an entry.
+      "entry": ["api/**/*.{ts,mts}", "test/**/*.ts"],
 
       // The two edge functions under `supabase/functions/` are a separate Deno
       // project — `jsr:` imports, a different runtime — so they are outside the
       // project rather than ignored inside it.
-      "project": ["src/**/*.{ts,tsx}", "api/**/*.{ts,mts}"]
+      "project": ["api/**/*.{ts,mts}", "test/**/*.ts"]
     },
 
     // The reads (RFC 0094 step 1). Its entry is the package's `exports`, found
-    // on its own. The web app is its only consumer today, so an export the app
-    // does not import is reported like any other, entry or not.
+    // on its own. Its exports are published for the web client (RFC 0116),
+    // which uses many this repository does not, so they are not reported.
     "packages/core": {
-      "project": ["src/**/*.ts"],
-      "includeEntryExports": true
+      "project": ["src/**/*.ts"]
     },
 
     // The row loaders the reads stand on (RFC 0094 step 2a), read the same way.
@@ -56,19 +53,5 @@
   // length ever moves. Knip's per-export `@knipignore` tag does not reach this
   // issue type, so the check goes rather than the alias. The rest of knip is
   // what earns its keep; every other finding it has raised was real.
-  "exclude": ["duplicates"],
-
-  "ignoreDependencies": [
-    // Reached from `@import "tailwindcss"` in src/index.css. Knip does not
-    // follow imports inside compiled extensions, so it cannot see that.
-    "tailwindcss",
-
-    // Genuinely unimported today — kept on purpose. jsdom, the vitest setup
-    // file and `@testing-library/jest-dom` are already wired up, so these two
-    // are the rest of the component-testing kit; the first component test
-    // needs them and deleting them only means reinstalling them later.
-    // Triaged as "keep" for roadmap 023 item 2.
-    "@testing-library/react",
-    "@testing-library/user-event"
-  ]
+  "exclude": ["duplicates"]
 }

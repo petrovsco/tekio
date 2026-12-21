@@ -14,9 +14,6 @@
       "path": "./packages/client"
     },
     {
-      "path": "./tsconfig.app.json"
-    },
-    {
       "path": "./tsconfig.node.json"
     }
   ]

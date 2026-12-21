@@ -1,18 +1,10 @@
 import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
-import pkg from './package.json'
 
+// The API's, the reads' and the loaders' tests (RFC 0116: the web app's own
+// tests moved with it to petrovsco/tekio.web). Nothing here needs a browser.
 export default defineConfig({
-  // Mirrors vite.config.ts (roadmap 049) so a component reading __APP_VERSION__
-  // renders under test too.
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-  },
-  plugins: [react()],
   test: {
-    environment: 'jsdom',
-    globals: true,
-    setupFiles: ['./src/test/setup.ts'],
-    passWithNoTests: true,
+    environment: 'node',
+    include: ['test/**/*.test.ts'],
   },
 })

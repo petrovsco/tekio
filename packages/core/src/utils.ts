@@ -1,6 +1,6 @@
 // The calendar and grouping helpers the reads call, and the one weight every
 // muscle read is denominated in (RFC 0094 step 1). The app's other helpers are
-// in src/lib/utils.ts.
+// in tekio.web's src/lib/utils.ts.
 
 /** Today's date (YYYY-MM-DD) on the device's own clock. Not `toISOString()`,
  *  which is the UTC date: east of Greenwich it still says yesterday for the
