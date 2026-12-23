@@ -204,7 +204,7 @@ settings, the plans' patches) live in `@tekio/core`'s `shapes.ts`, so a client n
 `/api/openapi.json` is generated from the route definitions. It serves the three reads,
 `GET /api/read/home`, `/api/read/adaptations` and `/api/read/readiness`, each taking
 `date`, the person's own day (a server cannot know it); the views, which say what a client
-prints of a read so no client computes one (`tekio.rfcs/rfcs/0117-views-from-the-api.md`), so far
+prints of a read so no client computes one (`tekio.rfcs/rfcs/0118-views-from-the-api.md`), so far
 `GET /api/view/home?date&lastNight` (`homeView` in `@tekio/core`, the body map's zones in
 `bodyMap.json`); `GET /api/start`, every row the
 web app opens with in one answer; and the capture routes:

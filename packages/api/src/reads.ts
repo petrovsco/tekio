@@ -32,7 +32,7 @@ export const readinessRoute = createRoute({
   responses: { 200: json('The readiness read.', ReadinessBody), ...failures },
 })
 
-// What Home prints of its read (RFCs 0096, 0117), so the phone apps draw the web's
+// What Home prints of its read (RFCs 0096, 0118), so the phone apps draw the web's
 // own sentences. `lastNight` is the person's own, as `date` is: "last night"
 // turns over at 04:00 on their clock, not the server's.
 export const homeViewRoute = createRoute({

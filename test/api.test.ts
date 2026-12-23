@@ -131,7 +131,7 @@ describe('the API reads', () => {
   })
 })
 
-describe('Home as it is printed (RFCs 0096, 0117)', () => {
+describe('Home as it is printed (RFCs 0096, 0118)', () => {
   it('serves the view for a live token, on the caller\'s own last night', async () => {
     const { api, calls } = fakeSupabase(LIVE)
     const res = await get(api, `/api/view/home?date=${DATE}&lastNight=2026-10-19`, LIVE)
