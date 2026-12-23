@@ -231,6 +231,7 @@ export const EXERCISE_CATALOGUE: CatalogueEntry[] = [
   { name: 'Dumbbell Bench Press', pattern: 'horizontalPush', aliases: ['DB Bench Press', 'Dumbbell Press', 'Flat Dumbbell Press'] },
   { name: 'Incline Dumbbell Press', pattern: 'horizontalPush', aliases: ['Incline DB Press', 'Incline Dumbbell Bench Press'] },
   { name: 'Decline Bench Press', pattern: 'horizontalPush', aliases: ['Decline Press'] },
+  { name: 'Decline Dumbbell Bench Press', pattern: 'horizontalPush', aliases: ['Decline Dumbbell Press', 'Decline DB Press', 'Decline DB Bench Press'] },
   { name: 'Close-Grip Bench Press', pattern: 'horizontalPush', aliases: ['CGBP', 'Close Grip Bench'] },
   { name: 'Floor Press', pattern: 'horizontalPush' },
   { name: 'Smith Machine Bench Press', pattern: 'horizontalPush', aliases: ['Smith Bench Press'] },
