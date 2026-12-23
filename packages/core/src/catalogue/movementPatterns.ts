@@ -3,7 +3,7 @@
 // do not speak per exercise: "rows and curls train the biceps alike" is a claim
 // about movements, so this is the level the evidence exists at.
 //
-// Levels are LEVEL_WEIGHT's (src/lib/utils.ts): 1 = prime mover, one weighted
+// Levels are LEVEL_WEIGHT's (tekio.web, src/lib/utils.ts): 1 = prime mover, one weighted
 // set; 2 = synergist, half a set; 3 = works but does not grow from this, zero.
 // A level-3 link is kept on purpose — it records the claim "this muscle was
 // considered and ruled out", which is what stops it being re-added by hand.

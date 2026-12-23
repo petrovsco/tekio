@@ -33,7 +33,7 @@ function fetchSayingUptime(loadedAt: number): typeof fetch {
   }
 }
 
-/** The build a row is tagged with, as the web app tags it (src/lib/env.ts):
+/** The build a row is tagged with, as the web app tags it (tekio.web, src/lib/env.ts):
  *  the declared `VITE_ENV`, else what Vercel says it is deploying; null in
  *  production, so production rows go out untouched. */
 function rowOrigin(): string | null {
