@@ -394,27 +394,7 @@
             ]
           },
           "gauge": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "side": {
-                "type": "string",
-                "enum": [
-                  "below",
-                  "inside",
-                  "above"
-                ]
-              },
-              "at": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "side",
-              "at"
-            ]
+            "$ref": "#/components/schemas/Gauge"
           },
           "notes": {
             "type": "object",
@@ -482,6 +462,30 @@
           "hrvDate"
         ]
       },
+      "Gauge": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "below",
+              "inside",
+              "above"
+            ]
+          },
+          "at": {
+            "type": "number",
+            "description": "The dot's place along the track, 0 to 1."
+          }
+        },
+        "required": [
+          "side",
+          "at"
+        ]
+      },
       "DonationStatus": {
         "type": "object",
         "properties": {
@@ -546,6 +550,375 @@
         },
         "required": [
           "error"
+        ]
+      },
+      "HomeView": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "windowDays": {
+            "type": "integer"
+          },
+          "zeroData": {
+            "type": "boolean"
+          },
+          "readinessLabel": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sub"
+            ]
+          },
+          "readiness": {
+            "type": "object",
+            "properties": {
+              "gated": {
+                "type": "boolean",
+                "description": "A held day: the card inverts to ink."
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "band": {
+                "type": "string"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GateColumn"
+                }
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "gated",
+              "method",
+              "band",
+              "columns",
+              "note",
+              "hint"
+            ]
+          },
+          "banner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "map": {
+            "type": "object",
+            "properties": {
+              "muscles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MuscleState"
+                }
+              },
+              "zones": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ZoneFill"
+                }
+              },
+              "callouts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MapCallout"
+                }
+              }
+            },
+            "required": [
+              "muscles",
+              "zones",
+              "callouts"
+            ]
+          },
+          "qualities": {
+            "type": "object",
+            "properties": {
+              "untouched": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The untouched names, printed in the accent."
+              },
+              "short": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "line": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The whole line, when neither half applies."
+              }
+            },
+            "required": [
+              "untouched",
+              "short",
+              "line"
+            ]
+          },
+          "wholeBody": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QualityTile"
+            }
+          },
+          "folds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FoldTile"
+            }
+          }
+        },
+        "required": [
+          "date",
+          "windowDays",
+          "zeroData",
+          "readinessLabel",
+          "verdict",
+          "readiness",
+          "banner",
+          "map",
+          "qualities",
+          "wholeBody",
+          "folds"
+        ]
+      },
+      "GateColumn": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "bar": {
+            "type": "string",
+            "enum": [
+              "fill",
+              "gauge"
+            ],
+            "description": "An amount out of 100 as a fill, or a reading as a dot on the person’s own normal."
+          },
+          "pct": {
+            "type": "number",
+            "description": "The fill’s amount, out of 100."
+          },
+          "gauge": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "side": {
+                "type": "string",
+                "enum": [
+                  "below",
+                  "inside",
+                  "above"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "description": "The dot's place along the track, 0 to 1."
+              }
+            },
+            "required": [
+              "side",
+              "at"
+            ],
+            "description": "The gauge’s reading; null or absent draws the empty track."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ink",
+              "mid",
+              "accent",
+              "off"
+            ]
+          },
+          "ask": {
+            "type": "boolean",
+            "description": "A typed reading still to give today: the value reads as a prompt."
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "bar",
+          "tone"
+        ]
+      },
+      "ZoneFill": {
+        "type": "object",
+        "properties": {
+          "muscle": {
+            "type": "string",
+            "description": "The zone, by the muscle the body map names it after."
+          },
+          "step": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3,
+            "description": "0 to 3 on the stimulus ramp; null on a day with no data at all."
+          },
+          "recovering": {
+            "type": "boolean",
+            "description": "Drawn with the recovery hatch."
+          },
+          "pick": {
+            "type": "string",
+            "description": "The muscle a tap on the zone opens."
+          }
+        },
+        "required": [
+          "muscle",
+          "step",
+          "recovering",
+          "pick"
+        ]
+      },
+      "MapCallout": {
+        "type": "object",
+        "properties": {
+          "muscle": {
+            "type": "string"
+          },
+          "rank": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "1 to 4, or null for the lighter unnumbered fifth."
+          },
+          "label": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "muscle",
+          "rank",
+          "label",
+          "sub"
+        ]
+      },
+      "QualityTile": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "vo2max",
+              "anaerobic_capacity",
+              "endurance"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "step": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3,
+            "description": "0 to 3 on the stimulus ramp; null is white."
+          },
+          "edge": {
+            "type": "string",
+            "enum": [
+              "blank",
+              "accent",
+              "ramp",
+              "ink"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "note",
+          "step",
+          "edge"
+        ]
+      },
+      "FoldTile": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "weight",
+              "blood"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "accent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "value",
+          "note",
+          "accent"
         ]
       },
       "AdaptationsRead": {
@@ -2043,6 +2416,75 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HomeRead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is missing or malformed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/view/home": {
+      "get": {
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "operationId": "getHomeView",
+        "summary": "Home as it is printed: the verdict, the readiness card, the map’s callouts and the tiles.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "The person's own calendar day, YYYY-MM-DD.",
+              "example": "2026-10-20"
+            },
+            "required": true,
+            "description": "The person's own calendar day, YYYY-MM-DD.",
+            "name": "date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "The wake date the person’s clock calls last night: `date`, or the day before until 04:00.",
+              "example": "2026-10-20"
+            },
+            "required": true,
+            "description": "The wake date the person’s clock calls last night: `date`, or the day before until 04:00.",
+            "name": "lastNight",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Home view.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeView"
                 }
               }
             }
