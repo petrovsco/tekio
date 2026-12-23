@@ -78,7 +78,7 @@ for (const p of packages) {
     exports: exportsMap,
     files: ['dist', 'types', ...(p.extra ?? [])],
     ...(Object.keys(deps).length ? { dependencies: deps } : {}),
-    repository: { type: 'git', url: 'git+https://github.com/petrovsco/tekio.git', directory: src },
+    repository: { type: 'git', url: 'git+https://github.com/petrovsco/tekio.api.git', directory: src },
     publishConfig: { access: 'public' },
   }, null, 2) + '\n')
   for (const f of ['LICENSE', 'NOTICE']) await copyFile(f, `${out}/${f}`)
