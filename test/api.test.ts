@@ -121,12 +121,27 @@ describe('the API reads', () => {
     const { api } = fakeSupabase(LIVE)
     const doc = await (await get(api, '/api/openapi.json')).json()
     expect(Object.keys(doc.paths)).toEqual([
-      '/api/read/home', '/api/read/adaptations', '/api/read/readiness', '/api/start', '/api/weights', '/api/weights/{id}',
+      '/api/read/home', '/api/view/home', '/api/read/adaptations', '/api/read/readiness', '/api/start', '/api/weights', '/api/weights/{id}',
       ...['cardio', 'sleep', 'bodyweight', 'donations', 'sauna', 'cold', 'sport', 'mobility'].flatMap(p => [`/api/${p}`, `/api/${p}/{id}`]),
       '/api/readiness/{date}/morning-hrv', '/api/readiness/{date}/check-in',
       '/api/plans/lifts', '/api/plans/lifts/{id}', '/api/plans/sessions', '/api/plans/sessions/{id}',
       '/api/plans/lifts/{id}/logged', '/api/plans/sessions/{id}/logged', '/api/plans/missed',
       '/api/profile', '/api/sections', '/api/sections/{key}', '/api/sync/garmin', '/api/sync/runs/{id}', '/api/error-reports',
     ])
+  })
+})
+
+describe('Home as it is printed (RFCs 0096, 0117)', () => {
+  it('serves the view for a live token, on the caller\'s own last night', async () => {
+    const { api, calls } = fakeSupabase(LIVE)
+    const res = await get(api, `/api/view/home?date=${DATE}&lastNight=2026-10-19`, LIVE)
+    expect(res.status).toBe(200)
+    const view = await res.json()
+    expect(view.date).toBe(DATE)
+    expect(view.verdict.text).toBe('Nothing logged yet.')
+    expect(view.folds.map((f: { kind: string }) => f.kind)).toEqual(['weight', 'blood'])
+    expect(calls.some(c => c.url.includes('/bodyweight_logs'))).toBe(true)
+    expect((await get(api, `/api/view/home?date=${DATE}`, LIVE)).status).toBe(400)
+    expect((await get(fakeSupabase(null).api, `/api/view/home?date=${DATE}&lastNight=2026-10-19`, LIVE)).status).toBe(401)
   })
 })

@@ -58,6 +58,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/view/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home as it is printed: the verdict, the readiness card, the map’s callouts and the tiles. */
+        get: operations["getHomeView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/read/adaptations": {
         parameters: {
             query?: never;
@@ -3332,11 +3349,7 @@ export interface components {
                 low: number;
                 high: number;
             } | null;
-            gauge: {
-                /** @enum {string} */
-                side: "below" | "inside" | "above";
-                at: number;
-            } | null;
+            gauge: components["schemas"]["Gauge"];
             notes: {
                 restingHrAbove: number | null;
                 shortNight: number | null;
@@ -3346,6 +3359,12 @@ export interface components {
             hrv: number | null;
             hrvDate: string | null;
         };
+        Gauge: {
+            /** @enum {string} */
+            side: "below" | "inside" | "above";
+            /** @description The dot's place along the track, 0 to 1. */
+            at: number;
+        } | null;
         DonationStatus: {
             /** @description Days since the last full-blood donation; null = never. */
             daysSince: number | null;
@@ -3361,6 +3380,98 @@ export interface components {
         };
         Error: {
             error: string;
+        };
+        HomeView: {
+            date: string;
+            windowDays: number;
+            zeroData: boolean;
+            readinessLabel: string;
+            verdict: {
+                text: string;
+                sub: string;
+            };
+            readiness: {
+                /** @description A held day: the card inverts to ink. */
+                gated: boolean;
+                method: string | null;
+                band: string;
+                columns: components["schemas"]["GateColumn"][];
+                note: string | null;
+                hint: string | null;
+            };
+            banner: string | null;
+            map: {
+                muscles: components["schemas"]["MuscleState"][];
+                zones: components["schemas"]["ZoneFill"][];
+                callouts: components["schemas"]["MapCallout"][];
+            };
+            qualities: {
+                /** @description The untouched names, printed in the accent. */
+                untouched: string | null;
+                short: string | null;
+                /** @description The whole line, when neither half applies. */
+                line: string | null;
+            };
+            wholeBody: components["schemas"]["QualityTile"][];
+            folds: components["schemas"]["FoldTile"][];
+        };
+        GateColumn: {
+            label: string;
+            value: string;
+            /**
+             * @description An amount out of 100 as a fill, or a reading as a dot on the person’s own normal.
+             * @enum {string}
+             */
+            bar: "fill" | "gauge";
+            /** @description The fill’s amount, out of 100. */
+            pct?: number;
+            /** @description The gauge’s reading; null or absent draws the empty track. */
+            gauge?: {
+                /** @enum {string} */
+                side: "below" | "inside" | "above";
+                /** @description The dot's place along the track, 0 to 1. */
+                at: number;
+            } | null;
+            /** @enum {string} */
+            tone: "ink" | "mid" | "accent" | "off";
+            /** @description A typed reading still to give today: the value reads as a prompt. */
+            ask?: boolean;
+            note?: string;
+        };
+        ZoneFill: {
+            /** @description The zone, by the muscle the body map names it after. */
+            muscle: string;
+            /** @description 0 to 3 on the stimulus ramp; null on a day with no data at all. */
+            step: number | null;
+            /** @description Drawn with the recovery hatch. */
+            recovering: boolean;
+            /** @description The muscle a tap on the zone opens. */
+            pick: string;
+        };
+        MapCallout: {
+            muscle: string;
+            /** @description 1 to 4, or null for the lighter unnumbered fifth. */
+            rank: number | null;
+            label: string;
+            sub: string;
+        };
+        QualityTile: {
+            /** @enum {string} */
+            key: "vo2max" | "anaerobic_capacity" | "endurance";
+            name: string;
+            note: string;
+            /** @description 0 to 3 on the stimulus ramp; null is white. */
+            step: number | null;
+            /** @enum {string} */
+            edge: "blank" | "accent" | "ramp" | "ink";
+        };
+        FoldTile: {
+            /** @enum {string} */
+            kind: "weight" | "blood";
+            label: string;
+            value: string;
+            note: string;
+            accent: boolean;
         };
         AdaptationsRead: {
             date: string;
@@ -3765,4 +3876,48 @@ export interface components {
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    getHomeView: {
+        parameters: {
+            query: {
+                /** @description The person's own calendar day, YYYY-MM-DD. */
+                date: string;
+                /** @description The wake date the person’s clock calls last night: `date`, or the day before until 04:00. */
+                lastNight: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The Home view. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeView"];
+                };
+            };
+            /** @description A parameter is missing or malformed. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No valid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+}
